@@ -30,6 +30,7 @@ DESCRICAO = ("Apply to become an approved affiliate, receive a personal referral
 PRODUTOS = {
     "clipit": {
         "pasta": "affiliates-clipit-sports",
+        "app_links": {"en": "/#app/clipit", "pt": "/#app/clipit", "es": "/#app/clipit"},  # pagina de detalhes do app no site
         "materiais": "/afiliado/materiais/clipit/",
         "nome": "ClipIt Sports",
         "titulo": "ClipIt Sports Affiliate Program | Earn With Your Audience",
@@ -47,6 +48,7 @@ PRODUTOS = {
     },
     "lumora": {
         "pasta": "affiliates-lumora",
+        "app_links": {"en": "/lumora/multi_idiomas/en/", "pt": "/lumora/", "es": "/lumora/multi_idiomas/es/"},  # landing do Lumora por idioma
         "materiais": "/afiliado/materiais/lumora/",
         "nome": "Lumora",
         "titulo": "Lumora Affiliate Program | Earn With Your Audience",
@@ -301,12 +303,21 @@ CORPO_HUB = """<main id="main">
 """
 
 
+
+def botao_app(p):
+    """Botão grande "Conheça o App" no topo direito (texto em 3 idiomas via i18n.js).
+    O endereço muda com o idioma (data-href-xx), ver applyText() em affiliates.js."""
+    l = p["app_links"]
+    return (f'<a class="btn app-cta" href="{l["en"]}" data-href-en="{l["en"]}" data-href-pt="{l["pt"]}" '
+            f'data-href-es="{l["es"]}" data-cta="app" data-i18n="c.nav.app">Discover the App</a>')
+
+
 def montar_produto(chave, p):
     url = f"{SITE}/{p['pasta']}/"
     html = CABECALHO.format(
         titulo=p["titulo"], descricao=DESCRICAO, url=url, robots="index, follow",
         og=f"{SITE}/affiliates/img/{p['og']}", body_attr=f' data-product="{chave}"', site=SITE,
-        cta_topo=LINK_LOGIN_TOPO + '<a class="btn sm" href="#apply" data-cta="nav" data-i18n="c.nav.apply">Apply</a>',
+        cta_topo=LINK_LOGIN_TOPO + '<a class="btn sm" href="#apply" data-cta="nav" data-i18n="c.nav.apply">Apply</a>\n    ' + botao_app(p),
     )
     html += CORPO_PRODUTO.format(
         nome=p["nome"], logo=p["logo"], visual=p["visual"],

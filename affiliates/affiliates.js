@@ -84,6 +84,7 @@
     $$('[data-pi18n]').forEach(function (el) { el.textContent = pt(el.getAttribute('data-pi18n')); });
     $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    $$('[data-href-en]').forEach(function (el) { el.setAttribute('href', el.getAttribute('data-href-' + lang) || el.getAttribute('data-href-en')); });
     if (PRODUCT) document.title = pt('title');
   }
 

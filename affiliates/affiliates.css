@@ -237,3 +237,18 @@ footer a:hover{color:var(--paper)}
 .portal .plat.ios h4{color:#60a5fa}
 .portal .plat .row-copy{margin:.3rem 0 .8rem}
 .portal .plat .hint.warn{margin-top:.9rem;padding:.55rem .7rem;border-radius:10px;background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.3);color:#fde68a}
+
+/* botao "Conheca o App" (topo direito das paginas de produto) */
+.btn.app-cta{position:relative;overflow:hidden;padding:.8rem 1.55rem;font-size:1rem;font-weight:800;letter-spacing:.01em;white-space:nowrap;
+  outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:3px;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent),0 14px 36px -8px color-mix(in srgb,var(--accent) 80%,transparent)}
+.btn.app-cta::after{content:"\2192";font-weight:800;transition:transform .18s}
+.btn.app-cta:hover::after{transform:translateX(4px)}
+.btn.app-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);animation:appsheen 4.5s ease-in-out infinite}
+@keyframes appsheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.btn.app-cta::before{animation:none;display:none}}
+@media (max-width:620px){
+  .top-in .btn.app-cta{display:inline-flex;padding:.62rem 1.05rem;font-size:.88rem;outline-offset:2px}
+  .top-in{gap:.6rem;padding:.6rem .9rem}
+}
+@media (max-width:430px){.brand span{display:none}}
