@@ -1083,6 +1083,7 @@ function toggleFaq(el){el.parentElement.classList.toggle('open')}
 
 // ── NAVEGAÇÃO ENTRE HOME E TELAS DE APP ──
 const APP_SLUGS=['nuvemshop','lumora','estoque','clipit'];
+const APP_LANDINGS={lumora:'/lumora/',clipit:'/clipit_sports/'}; // apps com landing própria
 function showAppPage(slug){
   if(!APP_SLUGS.includes(slug))return false;
   document.querySelectorAll('.app-page').forEach(p=>p.removeAttribute('data-active'));
@@ -1113,7 +1114,7 @@ function hideAppPage(){
 }
 let appPagePushed=false;
 function openAppPage(slug){
-  if(slug==='lumora'){window.location.href='/lumora/';return;} // Lumora tem landing própria
+  if(APP_LANDINGS[slug]){window.location.href=APP_LANDINGS[slug];return;}
   if(showAppPage(slug)){history.pushState({appPage:slug},'','#app/'+slug);appPagePushed=true;}
 }
 function closeAppPage(){
@@ -1129,6 +1130,7 @@ window.addEventListener('popstate',e=>{
 });
 (function initAppPageFromHash(){
   const m=(window.location.hash||'').match(/^#app\/([a-z]+)$/);
+  if(m&&APP_LANDINGS[m[1]]){window.location.replace(APP_LANDINGS[m[1]]+window.location.search);return;} // link antigo /#app/<slug>
   if(m&&APP_SLUGS.includes(m[1])){
     history.replaceState({appPage:m[1]},'','#app/'+m[1]);
     showAppPage(m[1]);
