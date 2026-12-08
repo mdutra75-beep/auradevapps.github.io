@@ -4,6 +4,7 @@
 
   var I18N = {
     pt: {
+      'nav.aff': 'Seja um afiliado',
       'hero.eyebrow': 'APP DE ESPORTE',
       'hero.l1': 'GRAVE O JOGO.', 'hero.l2': 'MARQUE O LANCE.', 'hero.l3': 'COMPARTILHE NA HORA.',
       'hero.sub': 'O Clipit Sports transforma a gravação do jogo em clipes prontos pra compartilhar — direto do seu celular, sem precisar editar nada.',
@@ -47,6 +48,7 @@
       'footer.legal': 'Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google Play são marcas da Google LLC.'
     },
     en: {
+      'nav.aff': 'Become an affiliate',
       'hero.eyebrow': 'SPORTS APP',
       'hero.l1': 'RECORD THE GAME.', 'hero.l2': 'MARK THE PLAY.', 'hero.l3': 'SHARE IT INSTANTLY.',
       'hero.sub': 'Clipit Sports turns your game recording into clips ready to share — straight from your phone, no editing needed.',
@@ -128,6 +130,8 @@
       if (img.getAttribute('src') !== badge[0]) img.setAttribute('src', badge[0]);
       img.alt = badge[1];
     });
+    // a página de afiliados abre no mesmo idioma
+    document.getElementById('affLink').href = '/affiliates-clipit-sports/?lang=' + lang;
     var shot = document.getElementById('cfgShot');
     shot.src = 'images/config-' + lang + '.webp';
     shot.alt = lang === 'pt' ? 'Tela de configurações do Clipit Sports' : 'Clipit Sports settings screen';

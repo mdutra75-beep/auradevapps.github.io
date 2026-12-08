@@ -30,6 +30,10 @@ img{max-width:100%;display:block}
 .lang-btn.active{opacity:1;background:rgba(255,255,255,.12)}
 .lb-t{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.12em}
 .flag{border-radius:2px}
+.nav-aff{margin-left:auto;flex:0 0 auto;white-space:nowrap;text-decoration:none;text-transform:uppercase;font-weight:800;font-size:.85rem;letter-spacing:.04em;
+  color:#04100c;background:var(--grad);padding:.85rem 1.5rem;border-radius:100px;animation:affGlow 2.4s ease-out infinite;transition:transform .2s,filter .2s}
+.nav-aff:hover{transform:translateY(-2px);filter:brightness(1.1)}
+@keyframes affGlow{0%{box-shadow:0 0 0 0 rgba(0,229,255,.55)}70%,100%{box-shadow:0 0 0 12px rgba(0,229,255,0)}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:6.5rem 0 3.5rem;overflow:hidden;
@@ -237,8 +241,17 @@ footer small{display:block;margin-top:1.4rem;font-size:.62rem;color:#5d716b;line
   .foot-links{justify-content:center}
   footer{text-align:center}
 }
+/* tela estreita: só o ícone da logo, para o botão de afiliado caber no topo */
+@media(max-width:600px){
+  .nav{gap:.5rem;padding:.8rem 4vw}
+  .nav-logo span{display:none}
+  .nav-aff{font-size:.72rem;padding:.75rem 1rem}
+}
+@media(max-width:360px){
+  .nav-aff{font-size:.62rem;padding:.65rem .7rem;letter-spacing:0}
+  .lang-btn{padding:.2rem .4rem}
+}
 @media(max-width:420px){
-  .nav-logo span{font-size:1.05rem}
   .phone{width:236px}
   .phone-shot{width:270px}
   .fc1{left:2vw}.fc2{right:2vw}.fc3{left:2vw}
